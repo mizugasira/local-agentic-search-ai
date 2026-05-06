@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Trained artifacts
+checkpoints/*.pt
+checkpoints/*.json
+
+# Local data
+data/*.txt
+data/*.md
+!data/.gitkeep
+
+.idea/
+.vscode/
+*.log

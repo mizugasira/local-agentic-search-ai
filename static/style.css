@@ -1,0 +1,136 @@
+/* Chat bubble base styles. Tailwind handles most layout; this file
+   covers what's awkward to express inline. */
+
+.bubble {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.55;
+}
+
+.bubble-user {
+  background: #4338ca;
+  color: white;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.bubble-assistant {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-bottom-left-radius: 0.25rem;
+}
+
+/* Claude-chat-style flat prose. No color-coded sections — just clean
+   typography that reads as a single bubble of writing. */
+.bubble-assistant p { margin: 0.5rem 0; line-height: 1.7; }
+.bubble-assistant p:first-child { margin-top: 0; }
+.bubble-assistant p:last-child  { margin-bottom: 0; }
+.bubble-assistant strong, .bubble-assistant b {
+  color: #f8fafc;
+  font-weight: 600;
+}
+.bubble-assistant h2, .bubble-assistant h3, .bubble-assistant h4 {
+  color: #e2e8f0;
+  font-weight: 600;
+  margin: 0.9rem 0 0.4rem;
+  line-height: 1.4;
+}
+.bubble-assistant h2 { font-size: 1.15rem; }
+.bubble-assistant h3 { font-size: 1.05rem; }
+.bubble-assistant h4 { font-size: 0.95rem; }
+.bubble-assistant ul, .bubble-assistant ol {
+  margin: 0.4rem 0;
+  padding-left: 1.4rem;
+}
+.bubble-assistant li {
+  margin: 0.2rem 0;
+  line-height: 1.6;
+}
+.bubble-assistant blockquote {
+  border-left: 2px solid #475569;
+  color: #94a3b8;
+  margin: 0.6rem 0;
+  padding: 0.1rem 0.8rem;
+  font-size: 0.92em;
+}
+.bubble-assistant code {
+  font-family: "SFMono-Regular", "Consolas", "Menlo", monospace;
+  font-size: 0.9em;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #334155;
+  border-radius: 0.25rem;
+  padding: 0.05rem 0.35rem;
+}
+.bubble-assistant pre {
+  margin: 0.6rem 0;
+  padding: 0.7rem 0.9rem;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.45rem;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+.bubble-assistant pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+}
+.bubble-assistant a { color: #93c5fd; text-decoration: underline; }
+
+.confidence-high {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+.confidence-medium {
+  background: rgba(234, 179, 8, 0.15);
+  color: #fde68a;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+}
+.confidence-low {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.cite-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: #334155;
+  color: #cbd5e1;
+  margin-left: 0.25rem;
+}
+
+#chat::-webkit-scrollbar,
+aside::-webkit-scrollbar {
+  width: 8px;
+}
+#chat::-webkit-scrollbar-thumb,
+aside::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid #475569;
+  border-top-color: #818cf8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: -2px;
+  margin-right: 0.4rem;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
